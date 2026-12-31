@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D Olive Ridley Turtle - EcoPulse</title>
+  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+  <script nomodule src="https://unpkg.com/@google/model-viewer/dist/model-viewer-legacy.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Ocean background container */
+    .model-container {
+      width: 100%;
+      max-width: 1200px;
+      height: 80vh;
+      border-radius: 0.5rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+      background-image: url('oceanbackground.jpg'); /* Add your ocean/underwater image */
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    model-viewer {
+      width: 90%;
+      height: 90%;
+      border-radius: 0.5rem;
+    }
+  </style>
+</head>
+<body class="bg-gray-900 text-white flex flex-col items-center justify-center min-h-screen p-6">
+
+  <!-- Header -->
+  <div class="flex items-center justify-between w-full mb-6 max-w-6xl">
+    <a href="olive-ridley-sea-turtle.html" class="text-green-400 hover:underline">&larr; Back to Sea Turtle Page</a>
+    <div class="flex gap-3">
+      <a href="https://www.worldwildlife.org/species/sea-turtle" target="_blank" 
+         class="px-3 py-1 rounded-md bg-green-600 hover:bg-green-700 transition text-white font-semibold">
+         Donate to WWF
+      </a>
+      <a href="https://oliveridleyproject.org/" target="_blank" 
+         class="px-3 py-1 rounded-md bg-green-600 hover:bg-green-700 transition text-white font-semibold">
+         Olive Ridley Project
+      </a>
+    </div>
+  </div>
+
+  <h1 class="text-3xl font-bold text-green-400 mb-4 text-center">3D Olive Ridley Sea Turtle</h1>
+
+  <!-- 3D Model with Ocean Background -->
+  <div class="model-container">
+    <model-viewer 
+        src="models/sea_turtle.glb" 
+        alt="3D Olive Ridley Sea Turtle"
+        auto-rotate
+        camera-controls
+        ar
+        ar-modes="webxr scene-viewer quick-look"
+        shadow-intensity="1"
+        exposure="1">
+    </model-viewer>
+  </div>
+
+</body>
+</html>

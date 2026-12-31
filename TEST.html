@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoPulse</title>
+  <style>
+    body { margin:0; font-family:sans-serif; background-color:#111; color:white; }
+    button { cursor:pointer; }
+
+    /* Hero background */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      background: url('hero-red-panda.jpg') center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 1;
+    }
+
+    header {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+    }
+
+    .logo { font-size: 2rem; font-weight: bold; }
+
+    .search-container {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .search-container input {
+      padding: 0.5rem 0.75rem;
+      border-radius: 4px;
+      border: none;
+    }
+    .btn-map { background:#1E90FF; border:none; color:white; padding:0.5rem 1rem; border-radius:4px; }
+
+    main {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      flex-direction: column;
+      padding: 2rem;
+    }
+    main blockquote { font-size:2rem; font-style:italic; margin-bottom:1rem; }
+    main cite { display:block; font-size:1rem; font-style:normal; margin-top:0.5rem; }
+
+    .hero-content {
+      background: rgba(255,255,255,0.1);
+      padding: 1.5rem;
+      border-radius: 8px;
+      max-width: 600px;
+    }
+
+    .button-group {
+      display:flex; gap:1rem; margin-top:1rem; flex-wrap:wrap; justify-content:center;
+    }
+    .btn-primary { background:#28A745; border:none; color:white; padding:0.5rem 1rem; border-radius:4px; }
+    .btn-secondary { background:#555; border:none; color:white; padding:0.5rem 1rem; border-radius:4px; }
+
+    footer {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.875rem;
+      color: #aaa;
+      padding:1rem 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <header>
+      <div class="logo">EcoPulse</div>
+      <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Search for endangered animals...">
+        <button id="mapButton" class="btn-map">Map</button>
+      </div>
+    </header>
+
+    <main>
+      <blockquote>
+        "In every walk with nature, one receives far more than he seeks."
+        <cite>— John Muir</cite>
+      </blockquote>
+
+      <div class="hero-content">
+        <h2>Welcome to EcoPulse</h2>
+        <p>Discover endangered species from around the world and contribute to their conservation. Together, we can make a difference.</p>
+      </div>
+
+      <div class="button-group">
+        <button class="btn-primary">Get Started</button>
+        
+      </div>
+    </main>
+
+    <footer>
+      © 2025 EcoPulse. Protecting wildlife, one species at a time.
+    </footer>
+  </div>
+
+  <!-- Map Dialog -->
+  <div id="mapDialog" style="position:fixed; inset:0; background:rgba(0,0,0,0.7); display:none; justify-content:center; align-items:center; z-index:100;">
+    <div style="background:white; width:90%; max-width:900px; border-radius:8px; position:relative; padding:1rem;">
+      <button id="closeMap" style="position:absolute; top:0.5rem; right:0.5rem; font-weight:bold; background:none; border:none; font-size:1.25rem; cursor:pointer;">✕</button>
+      <iframe
+        title="India Map"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=68.0%2C6.5%2C97.5%2C36.5&layer=mapnik"
+        style="width:100%; height:400px; border-radius:4px;"
+      ></iframe>
+    </div>
+  </div>
+
+  <script>
+    // Map popup logic
+    const mpbutton = document.getElementById('mapButton');
+    const mapDialog = document.getElementById('mapDialog');
+    const clsemap = document.getElementById('closeMap');
+
+    mapButton.addEventListener('click', () => { mapDialog.style.display = 'flex'; });
+    closeMap.addEventListener('click', () => { mapDialog.style.display = 'none'; });
+    mapDialog.addEventListener('click', e => { if(e.target === mapDialog) mapDialog.style.display = 'none'; });
+
+    // Simple search redirect
+    const searchInput = document.getElementById('searchInput');
+    searchInput.addEventListener('keydown', (e) => {
+      if(e.key === 'Enter') {
+        const value = searchInput.value.trim().toLowerCase();
+        if(value === 'red panda') {
+          window.location.href = 'redpanda.html';
+        } else {
+          alert('No results found!');
+        }
+      }
+    });
+  </script>
+</body>
+</html>
+
+
+
+
+
+<!--<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoPulse</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: sans-serif;
+      color: white;
+    }
+
+    /* Hero background */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      background: url('hero-red-panda.jpg') center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 1;
+    }
+
+    header {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+    }
+    .logo {
+      font-size: 2rem;
+      font-weight: bold;
+    }
+    .search-container {
+      display: flex;
+      gap: 1rem;
+      flex: 1;
+      max-width: 400px;
+    }
+    .search-container input {
+      flex: 1;
+      padding: 0.5rem 0.75rem;
+      border-radius: 4px;
+      border: none;
+    }
+    button {
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary { background: #28A745; color: white; }
+    .btn-secondary { background: #555; color: white; }
+    .btn-map { background: #1E90FF; color: white; }
+
+    main {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+      flex: 1;
+    }
+    main blockquote {
+      font-size: 2rem;
+      font-style: italic;
+      margin-bottom: 1rem;
+    }
+    main cite {
+      display: block;
+      font-size: 1rem;
+      font-style: normal;
+      margin-top: 0.5rem;
+    }
+    .hero-content {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 1.5rem;
+      border-radius: 8px;
+      max-width: 600px;
+    }
+    .button-group {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    footer {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.875rem;
+      color: #aaa;
+      padding: 1rem 0;
+    }
+
+    /* Map popup */
+    #mapPopup {
+      display: none; /* hidden by default */
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+    #mapPopupContent {
+      background: white;
+      width: 90%;
+      max-width: 900px;
+      border-radius: 8px;
+      position: relative;
+      padding: 1rem;
+    }
+    #closeMap {
+      position: absolute;
+      top: 0.5rem;
+      right: 0.5rem;
+      font-weight: bold;
+      background: none;
+      border: none;
+      font-size: 1.25rem;
+      cursor: pointer;
+    }
+    #mapPopup iframe {
+      width: 100%;
+      height: 400px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <!-- Header -->
+    <header>
+      <div class="logo">EcoPulse</div>
+      <div class="search-container">
+        <input type="text" placeholder="Search for endangered animals...">
+        <button class="btn-map" id="mapButton">Map</button>
+      </div>
+    </header>
+
+    <!-- Main Hero Content -->
+    <main>
+      <blockquote>
+        "In every walk with nature, one receives far more than he seeks."
+        <cite>— John Muir</cite>
+      </blockquote>
+
+      <div class="hero-content">
+        <h2>Welcome to EcoPulse</h2>
+        <p>Discover endangered species from around the world and contribute to their conservation. Together, we can make a difference.</p>
+      </div>
+
+      <div class="button-group">
+        <button class="btn-primary">Get Started</button>
+        
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      © 2025 EcoPulse. Protecting wildlife, one species at a time.
+    </footer>
+  </div>
+
+  <!-- Map Popup -->
+  <div id="mapPopup">
+    <div id="mapPopupContent">
+      <button id="closeMap">✕</button>
+      <iframe
+        title="India Map"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=68.0%2C6.5%2C97.5%2C36.5&layer=mapnik"
+      ></iframe>
+    </div>
+  </div>
+
+  <!-- Script -->
+  <script>
+    const mapButton = document.getElementById('mapButton');
+    const mapPopup = document.getElementById('mapPopup');
+    const closeMap = document.getElementById('closeMap');
+
+    mapButton.addEventListener('click', () => {
+      mapPopup.style.display = 'flex';
+    });
+
+    closeMap.addEventListener('click', () => {
+      mapPopup.style.display = 'none';
+    });
+
+    // Close map if clicked outside the content
+    mapPopup.addEventListener('click', (e) => {
+      if (e.target === mapPopup) {
+        mapPopup.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>-->

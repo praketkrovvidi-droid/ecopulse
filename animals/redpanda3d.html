@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D Red Panda - EcoPulse</title>
+  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+  <script nomodule src="https://unpkg.com/@google/model-viewer/dist/model-viewer-legacy.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Forest background container */
+    .model-container {
+      width: 100%;
+      max-width: 1200px;
+      height: 80vh;
+      border-radius: 0.5rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+      background-image: url('forest-background.jpg'); /* Add your forest image here */
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    model-viewer {
+      width: 90%;
+      height: 90%;
+      border-radius: 0.5rem;
+    }
+  </style>
+</head>
+<body class="bg-gray-900 text-white flex flex-col items-center justify-center min-h-screen p-6">
+
+  <!-- Header -->
+  <div class="flex items-center justify-between w-full mb-6 max-w-6xl">
+    <a href="red-panda.html" class="text-green-400 hover:underline">&larr; Back to Red Panda Page</a>
+    <div class="flex gap-3">
+      <a href="https://www.worldwildlife.org/species/red-panda" target="_blank" 
+         class="px-3 py-1 rounded-md bg-green-600 hover:bg-green-700 transition text-white font-semibold">
+         Donate to WWF
+      </a>
+      <a href="https://www.redpandanetwork.org/" target="_blank" 
+         class="px-3 py-1 rounded-md bg-green-600 hover:bg-green-700 transition text-white font-semibold">
+         Red Panda Network
+      </a>
+    </div>
+  </div>
+
+  <h1 class="text-3xl font-bold text-green-400 mb-4 text-center">3D Red Panda</h1>
+
+  <!-- 3D Model with Forest Background -->
+  <div class="model-container">
+    <model-viewer 
+        src="models/redpanda.glb" 
+        alt="3D Red Panda"
+        auto-rotate
+        camera-controls
+        ar
+        ar-modes="webxr scene-viewer quick-look"
+        shadow-intensity="1"
+        exposure="1">
+    </model-viewer>
+  </div>
+
+</body>
+</html>
